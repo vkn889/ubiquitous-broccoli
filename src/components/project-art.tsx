@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  */
 
 type Corner = [number, number, number, number]; // tl, tr, br, bl
-type Tile = { x: number; y: number; w: number; h: number; r: Corner };
+export type Tile = { x: number; y: number; w: number; h: number; r: Corner };
 
 const O: Corner = [0, 0, 0, 0];
 const C: Corner = [0.5, 0.5, 0.5, 0.5];
@@ -89,33 +89,68 @@ export const LAYOUTS: Tile[][] = [
   ],
 ];
 
-const EASE = [0.645, 0.045, 0.355, 1] as const;
+export const EASE = [0.645, 0.045, 0.355, 1] as const;
 
 type Props = {
   project: Project;
   layout?: number;
   className?: string;
-  /** show "fig." specimen labels on tiles */
-  labels?: boolean;
-  /** index used for the specimen number */
-  index?: number;
   /** skip the morph on first paint */
   still?: boolean;
 };
 
-export function ProjectArt({ project, layout = 0, className, labels = true, index = 0, still }: Props) {
+/** container width, tracked as it resizes (one grid unit = width / columns) */
+export function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
-  const [unit, setUnit] = useState(0);
-
+  const [width, setWidth] = useState(0);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setUnit(entry.contentRect.width / 16));
+    const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  return [ref, width] as const;
+}
 
-  const tiles = LAYOUTS[((layout % LAYOUTS.length) + LAYOUTS.length) % LAYOUTS.length];
+/**
+ * Animatable box + corner radii for a tile at a given unit size. `upright`
+ * transposes the 16 x 10 grid into 10 x 16 for portrait screens (mirrored
+ * across the diagonal, so tr and bl corners swap).
+ */
+export function tileStyle(tile: Tile, unit: number, upright = false) {
+  const side = Math.min(tile.w, tile.h) * unit;
+  const r = tile.r.map((v) => `${v * side}px`);
+  if (upright) {
+    return {
+      left: `${(tile.y / 10) * 100}%`,
+      top: `${(tile.x / 16) * 100}%`,
+      width: `${(tile.h / 10) * 100}%`,
+      height: `${(tile.w / 16) * 100}%`,
+      borderTopLeftRadius: r[0],
+      borderTopRightRadius: r[3],
+      borderBottomRightRadius: r[2],
+      borderBottomLeftRadius: r[1],
+    };
+  }
+  return {
+    left: `${(tile.x / 16) * 100}%`,
+    top: `${(tile.y / 10) * 100}%`,
+    width: `${(tile.w / 16) * 100}%`,
+    height: `${(tile.h / 10) * 100}%`,
+    borderTopLeftRadius: r[0],
+    borderTopRightRadius: r[1],
+    borderBottomRightRadius: r[2],
+    borderBottomLeftRadius: r[3],
+  };
+}
+
+export const layoutAt = (n: number) => LAYOUTS[((n % LAYOUTS.length) + LAYOUTS.length) % LAYOUTS.length];
+
+export function ProjectArt({ project, layout = 0, className, still }: Props) {
+  const [ref, width] = useWidth();
+  const unit = width / 16;
+  const tiles = layoutAt(layout);
   const [c0, c1, c2, c3] = project.palette.tiles;
 
   return (
@@ -126,8 +161,6 @@ export function ProjectArt({ project, layout = 0, className, labels = true, inde
       aria-hidden="true"
     >
       {tiles.map((tile, i) => {
-        const side = Math.min(tile.w, tile.h) * unit;
-        const r = tile.r.map((v) => `${v * side}px`);
         const image = project.images?.[i === 1 ? 0 : i === 3 ? 1 : -1];
         return (
           <motion.div
@@ -135,18 +168,7 @@ export function ProjectArt({ project, layout = 0, className, labels = true, inde
             className="absolute overflow-hidden"
             style={{ zIndex: i >= 5 ? 3 : i === 1 ? 1 : 2 }}
             initial={still ? false : { opacity: 0, scale: 0.6 }}
-            animate={{
-              left: `${(tile.x / 16) * 100}%`,
-              top: `${(tile.y / 10) * 100}%`,
-              width: `${(tile.w / 16) * 100}%`,
-              height: `${(tile.h / 10) * 100}%`,
-              borderTopLeftRadius: r[0],
-              borderTopRightRadius: r[1],
-              borderBottomRightRadius: r[2],
-              borderBottomLeftRadius: r[3],
-              opacity: 1,
-              scale: 1,
-            }}
+            animate={{ ...tileStyle(tile, unit), opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, ease: EASE, delay: i * 0.045 }}
           >
             <AnimatePresence initial={false} mode="popLayout">
@@ -166,14 +188,6 @@ export function ProjectArt({ project, layout = 0, className, labels = true, inde
                 )}
               </motion.div>
             </AnimatePresence>
-            {labels && (i === 3 || i === 0) && unit > 14 && (
-              <span
-                className="pointer-events-none absolute bottom-[8%] left-[9%] font-mono text-[10px] tracking-wider"
-                style={{ color: i === 0 ? c3 : c0, mixBlendMode: "difference" }}
-              >
-                {i === 0 ? `No. ${String(index + 1).padStart(2, "0")}` : `fig. ${String(i).padStart(2, "0")}`}
-              </span>
-            )}
           </motion.div>
         );
       })}
@@ -181,7 +195,7 @@ export function ProjectArt({ project, layout = 0, className, labels = true, inde
   );
 }
 
-function Pattern({ kind, colors, glyph }: { kind: number; colors: string[]; glyph: string }) {
+export function Pattern({ kind, colors, glyph }: { kind: number; colors: string[]; glyph: string }) {
   const [c0, c1, c2, c3] = colors;
   switch (kind) {
     case 0:
