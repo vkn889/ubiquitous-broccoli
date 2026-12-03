@@ -16,16 +16,8 @@ export type SiteConfig = {
   name: string;
   shortName: string;
   initials: string;
-  /** on-page hero chip, e.g. "Biology, Programming & Human Impact" */
-  role: string;
   /** SEO title suffix, comma format: "Innovator, Engineer, Researcher" */
   titleRoles: string;
-  /** hero positioning statement, one sentence */
-  positioning: string;
-  /** filename shown on the hero terminal panel */
-  terminalFile: string;
-  /** lines typed out, one by one, in the hero terminal panel */
-  terminalLines: string[];
   url: string;
   /** ~150 char search-result description */
   metaDescription: string;
@@ -43,20 +35,7 @@ export const siteConfig: SiteConfig = {
   name: "Viraat Nellutla",
   shortName: "Viraat",
   initials: "VKN",
-  role: "Biology, Programming & Human Impact",
   titleRoles: "Innovator, Engineer, Researcher",
-  positioning:
-    "I build software and machine-learning tools at the intersection of biology, programming, and human impact, helping people understand their health, learn something new, and connect with the people around them.",
-  terminalFile: "viraat.py",
-  terminalLines: [
-    ">>> import viraat",
-    ">>> viraat.focus",
-    "['biology', 'programming', 'human impact']",
-    ">>> viraat.now()",
-    "'research @ UW  ·  building health tools'",
-    ">>> viraat.ship()",
-    "deploying: things that help people ... ok",
-  ],
   url: "https://viraatnellutla.me",
   metaDescription:
     "Innovator, engineer, and researcher. Research at the University of Washington, and projects at the intersection of biology, programming, and human impact.",
@@ -78,6 +57,15 @@ export const siteConfig: SiteConfig = {
     "health technology",
     "health-tech",
     "F*Cancer Foundation",
+    "Aethel",
+    "CrossBind",
+    "protein binder benchmark",
+    "HandJam",
+    "GradeBoi",
+    "Snappy",
+    "Molt",
+    "startup founder",
+    "game developer",
     "University of Washington research",
     "cryopreservation",
     "student researcher",
