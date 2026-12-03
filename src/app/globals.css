@@ -178,47 +178,22 @@ html[data-tinted] .bg-tint {
   opacity: 0.035;
 }
 
-/* ------------------------------------------------------------ preloader: one cell divides into four */
+/* ------------------------------------------------------------ opening animation curtain */
 
-.preloader {
-  animation: preloader-out 0.9s var(--ease-io) 1.55s forwards;
+/* Painted by the server so nothing flashes before the intro starts. Repeat
+   visits (data-seen, set by an inline script) never see it, and if scripts
+   fail it lifts itself after a few seconds. */
+.intro-curtain {
+  animation: curtain-safety 0.5s ease 5s forwards;
 }
-html[data-seen] .preloader {
+html[data-seen] .intro-curtain {
   display: none;
 }
-
-@keyframes preloader-out {
+@keyframes curtain-safety {
   to {
-    clip-path: inset(0 0 100% 0);
+    opacity: 0;
     visibility: hidden;
   }
-}
-
-.preloader-cell {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  border-radius: 50%;
-  background: var(--fg);
-  animation:
-    cell-split-x 1.1s var(--ease-io) 0.15s forwards,
-    cell-tint 0.5s ease 0.95s forwards;
-}
-.preloader-cell:nth-child(1) { --tx: -46px; --ty: -46px; --tint: var(--c-startups); }
-.preloader-cell:nth-child(2) { --tx: 46px; --ty: -46px; --tint: var(--c-research); }
-.preloader-cell:nth-child(3) { --tx: -46px; --ty: 46px; --tint: var(--c-web); }
-.preloader-cell:nth-child(4) { --tx: 46px; --ty: 46px; --tint: var(--c-games); }
-
-@keyframes cell-split-x {
-  0% { transform: translate(0, 0) scale(1.25); }
-  45% { transform: translate(var(--tx), 0) scale(0.95); }
-  100% { transform: translate(var(--tx), var(--ty)) scale(0.8); }
-}
-@keyframes cell-tint {
-  to { background: var(--tint); }
 }
 
 /* ------------------------------------------------------------ colored stages */
@@ -308,7 +283,7 @@ html[data-seen] .preloader {
   html {
     scroll-behavior: auto;
   }
-  .preloader {
+  .intro-curtain {
     display: none;
   }
   .pattern-stripes,

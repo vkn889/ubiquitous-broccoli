@@ -100,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sans.variable} ${display.variable} ${mono.variable} h-full`}
     >
       <body className="min-h-full">
-        {/* play the preloader once per session; runs before first paint */}
+        {/* play the opening animation once per session; runs before first paint */}
         <script
           dangerouslySetInnerHTML={{
             __html:
