@@ -4,7 +4,7 @@
  */
 
 import { siteConfig } from "@/data/site-config";
-import { projects } from "@/data/projects";
+import { projects, statusLabel, type Project } from "@/data/work";
 
 type Node = Record<string, unknown>;
 
@@ -122,6 +122,21 @@ export function breadcrumbSchema(items: { name: string; path: string }[]): Node 
   };
 }
 
+export function projectSchema(p: Project): Node {
+  return {
+    "@type": "CreativeWork",
+    "@id": `${siteConfig.url}/projects/${p.slug}#work`,
+    url: `${siteConfig.url}/projects/${p.slug}`,
+    name: p.title,
+    description: p.brief,
+    abstract: p.description.join(" "),
+    keywords: p.tags.join(", "),
+    creativeWorkStatus: statusLabel[p.status],
+    creator: { "@id": PERSON_ID },
+    author: { "@id": PERSON_ID },
+  };
+}
+
 export function projectsItemListSchema(): Node {
   return {
     "@type": "ItemList",
@@ -131,17 +146,8 @@ export function projectsItemListSchema(): Node {
     itemListElement: projects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      item: {
-        "@type": "CreativeWork",
-        name: p.title,
-        description: p.brief,
-        abstract: p.description,
-        keywords: p.tags.join(", "),
-        creativeWorkStatus:
-          p.status === "shipped" ? "Published" : "In progress",
-        creator: { "@id": PERSON_ID },
-        author: { "@id": PERSON_ID },
-      },
+      url: `${siteConfig.url}/projects/${p.slug}`,
+      item: projectSchema(p),
     })),
   };
 }
