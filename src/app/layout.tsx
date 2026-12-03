@@ -1,18 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Instrument_Serif, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteConfig } from "@/data/site-config";
 import { SiteBackground } from "@/components/site-background";
 import { SiteNav } from "@/components/site-nav";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Cursor } from "@/components/cursor";
 import { JsonLd } from "@/components/json-ld";
 import { graph, websiteSchema, personSchema } from "@/lib/structured-data";
 
-const sans = Geist({
-  variable: "--font-geist-sans",
+const sans = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const display = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -76,8 +84,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eaf5fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#060d18" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f0e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f0e" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -89,14 +97,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} h-full`}
+      className={`${sans.variable} ${display.variable} ${mono.variable} h-full`}
     >
+      <head>
+        {/* play the preloader once per session */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('vn-seen'))document.documentElement.dataset.seen='1';sessionStorage.setItem('vn-seen','1')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="min-h-full">
         <JsonLd data={graph(websiteSchema(), personSchema())} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <SiteBackground />
           <SiteNav />
-          <ThemeToggle />
+          <Cursor />
           {children}
           <Analytics />
         </ThemeProvider>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
-import { Projects } from "@/components/projects";
+import { ProjectIndex } from "@/components/project-index";
 import { JsonLd } from "@/components/json-ld";
 import {
   graph,
@@ -10,7 +10,7 @@ import {
 } from "@/lib/structured-data";
 import { siteConfig } from "@/data/site-config";
 
-const description = `Projects by ${siteConfig.name}: shipped work and work in progress across biology, machine learning, web apps, games, and health-tech.`;
+const description = `Projects by ${siteConfig.name}: startups, research, websites and games, from shipped to planned.`;
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -49,8 +49,12 @@ export default function ProjectsPage() {
           ]),
         )}
       />
-      <main className="pt-24">
-        <Projects />
+      <main className="pt-16">
+        <ProjectIndex
+          groups={["startups", "research", "web", "games"]}
+          heading="All projects"
+          sub="Every specimen on the bench, from live products to ideas still on the whiteboard."
+        />
       </main>
       <Footer />
     </>

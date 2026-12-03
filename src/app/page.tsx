@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
-import { AboutPreview } from "@/components/about-preview";
-import { Projects } from "@/components/projects";
-import { Experience } from "@/components/experience";
-import { Awards } from "@/components/awards";
-import { Involvement } from "@/components/involvement";
+import { MainEvent } from "@/components/main-event";
+import { ProjectIndex } from "@/components/project-index";
+import { About } from "@/components/about";
+import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { Preloader } from "@/components/preloader";
 import { JsonLd } from "@/components/json-ld";
 import { graph, profilePageSchema } from "@/lib/structured-data";
 
@@ -17,13 +17,13 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={graph(profilePageSchema())} />
+      <Preloader />
       <main>
         <Hero />
-        <AboutPreview />
-        <Projects />
-        <Experience />
-        <Awards />
-        <Involvement />
+        <MainEvent />
+        <ProjectIndex />
+        <About />
+        <Contact />
       </main>
       <Footer />
     </>
