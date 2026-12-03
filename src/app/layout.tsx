@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, Geist_Mono } from "next/font/google";
+import { Inter, Bricolage_Grotesque, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteConfig } from "@/data/site-config";
@@ -7,6 +7,7 @@ import { SiteBackground } from "@/components/site-background";
 import { SiteNav } from "@/components/site-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Cursor } from "@/components/cursor";
+import { PageTransition } from "@/components/page-transition";
 import { JsonLd } from "@/components/json-ld";
 import { graph, websiteSchema, personSchema } from "@/lib/structured-data";
 
@@ -16,11 +17,10 @@ const sans = Inter({
   display: "swap",
 });
 
-const display = Instrument_Serif({
-  variable: "--font-instrument",
+const display = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
 
@@ -99,22 +99,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${sans.variable} ${display.variable} ${mono.variable} h-full`}
     >
-      <head>
-        {/* play the preloader once per session */}
+      <body className="min-h-full">
+        {/* play the preloader once per session; runs before first paint */}
         <script
           dangerouslySetInnerHTML={{
             __html:
               "try{if(sessionStorage.getItem('vn-seen'))document.documentElement.dataset.seen='1';sessionStorage.setItem('vn-seen','1')}catch(e){}",
           }}
         />
-      </head>
-      <body className="min-h-full">
         <JsonLd data={graph(websiteSchema(), personSchema())} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <SiteBackground />
-          <SiteNav />
-          <Cursor />
-          {children}
+          <PageTransition>
+            <SiteNav />
+            <Cursor />
+            {children}
+          </PageTransition>
           <Analytics />
         </ThemeProvider>
       </body>
