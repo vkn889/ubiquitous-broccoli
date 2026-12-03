@@ -50,7 +50,7 @@ export default function AboutPage() {
         <About />
         <section className="mx-auto w-full max-w-[1440px] px-5 pb-28 sm:px-8 lg:px-12" aria-labelledby="education">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] lg:gap-20">
-            <h2 id="education" className="font-display text-[clamp(2.4rem,5vw,4rem)] italic leading-none">
+            <h2 id="education" className="font-display text-[clamp(2.4rem,5vw,4rem)] leading-none">
               Education
             </h2>
             <ul className="border-t border-line">

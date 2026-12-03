@@ -58,19 +58,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <main className="mx-auto w-full max-w-[1440px] px-5 pt-28 sm:px-8 lg:px-12">
         <FadeUp>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-            <Link href="/#index" className="group inline-flex items-center gap-2 hover:text-fg">
-              <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span> Index
+            <Link href="/#work" className="group inline-flex items-center gap-2 hover:text-fg">
+              <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span> Work
             </Link>
             <span className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full" style={{ background: cat.color }} />
               {cat.title}
             </span>
-            <span>No. {String(i + 1).padStart(2, "0")}</span>
             <span>{statusLabel[p.status]}</span>
           </div>
         </FadeUp>
 
-        <h1 className="mt-6 font-display text-[clamp(3.5rem,11vw,10rem)] leading-[0.88] tracking-[-0.03em]">
+        <h1 className="mt-6 font-display text-[clamp(3.5rem,11vw,10rem)] leading-[0.88]">
           <RevealWords text={p.title} />
         </h1>
         <FadeUp delay={0.2}>
@@ -82,7 +81,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             className="stage mt-12 rounded-[28px] p-5 sm:p-10 lg:p-14"
             style={{ "--stage-l": p.palette.bg, "--stage-d": p.palette.bgDark } as React.CSSProperties}
           >
-            <ProjectArt project={p} layout={i} index={i} />
+            <ProjectArt project={p} layout={i} />
           </div>
         </FadeUp>
 
@@ -138,12 +137,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
         <section className="mt-28" aria-labelledby="screens">
           <div className="mb-6 flex items-baseline justify-between border-b border-line pb-3">
-            <h2 id="screens" className="font-display text-3xl italic">
+            <h2 id="screens" className="font-display text-3xl">
               Screens
             </h2>
-            {!p.images?.length && (
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Arriving soon</span>
-            )}
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {p.images?.length
@@ -159,10 +155,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                       className="stage rounded-2xl p-4"
                       style={{ "--stage-l": p.palette.bg, "--stage-d": p.palette.bgDark } as React.CSSProperties}
                     >
-                      <ProjectArt project={p} layout={i + n} index={i} labels={false} />
-                      <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-wider text-muted">
-                        fig. {String(n).padStart(2, "0")}
-                      </figcaption>
+                      <ProjectArt project={p} layout={i + n} />
                     </figure>
                   </FadeUp>
                 ))}
@@ -175,8 +168,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           className="group mt-28 mb-10 grid items-center gap-8 border-t border-line pt-10 md:grid-cols-[1fr_320px]"
         >
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Next specimen</span>
-            <p className="mt-3 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.9] tracking-[-0.02em] transition-transform duration-700 [transition-timing-function:var(--ease-out)] group-hover:translate-x-4 group-hover:italic">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Next</span>
+            <p className="mt-3 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.9] transition-transform duration-700 [transition-timing-function:var(--ease-out)] group-hover:translate-x-4">
               {next.title} <span aria-hidden="true" className="inline-block transition-transform duration-500 group-hover:translate-x-3">→</span>
             </p>
           </div>
@@ -184,7 +177,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             className="stage rounded-2xl p-3 transition-transform duration-700 [transition-timing-function:var(--ease-out)] group-hover:-rotate-2 group-hover:scale-[1.03]"
             style={{ "--stage-l": next.palette.bg, "--stage-d": next.palette.bgDark } as React.CSSProperties}
           >
-            <ProjectArt project={next} layout={projects.indexOf(next)} index={projects.indexOf(next)} labels={false} still />
+            <ProjectArt project={next} layout={projects.indexOf(next)} still />
           </div>
         </Link>
       </main>
