@@ -13,19 +13,6 @@ const eslintConfig = defineConfig([
       "react-hooks/set-state-in-effect": "off",
     },
   },
-  // Vendored UI primitives from React Bits / shadcn. These are copied in
-  // as-is; the gradient-wave WebGL port uses `any` and `this` aliasing, the
-  // React Bits components use plain <img> and deliberate reflow reads.
-  {
-    files: ["src/components/ui/**"],
-    rules: {
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/no-this-alias": "off",
-      "@typescript-eslint/no-unused-expressions": "off",
-      "react-hooks/exhaustive-deps": "off",
-      "@next/next/no-img-element": "off",
-    },
-  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
