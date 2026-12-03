@@ -43,11 +43,11 @@ export default function OpengraphImage() {
         ))}
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%" }}>
           <div style={{ display: "flex", fontFamily: "monospace", fontSize: 20, letterSpacing: 4, opacity: 0.6 }}>
-            SPECIMEN NO. 001 / {siteConfig.url.replace("https://", "").toUpperCase()}
+            {siteConfig.url.replace("https://", "").toUpperCase()}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 130, lineHeight: 0.9, letterSpacing: -4 }}>Viraat</div>
-            <div style={{ display: "flex", fontSize: 130, lineHeight: 0.9, letterSpacing: -4, fontStyle: "italic" }}>
+            <div style={{ display: "flex", fontSize: 130, lineHeight: 0.9, letterSpacing: -4 }}>
               Nellutla
             </div>
             <div style={{ display: "flex", marginTop: 28, fontSize: 30, fontFamily: "sans-serif", opacity: 0.7 }}>
