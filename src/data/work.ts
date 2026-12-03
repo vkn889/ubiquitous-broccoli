@@ -237,19 +237,19 @@ export const projects: Project[] = [
 
   // ---------------------------------------------------------------- Research
   {
-    slug: "mlhc-wssef",
-    title: "MLHC 2026 / WSSEF",
+    slug: "wssef-diabetes",
+    title: "WSSEF Diabetes Classification",
     category: "research",
     status: "in-progress",
-    brief: "A machine learning pipeline that predicts health conditions. Paper in progress.",
+    brief: "Machine learning research that classifies diabetes, built for WSSEF. Paper in progress.",
     description: [
-      "An end-to-end machine learning pipeline that predicts health conditions from patient data, built for the Washington State Science and Engineering Fair and being written up for MLHC 2026.",
-      "The work covers data cleaning, modeling, evaluation against clinical baselines, and error analysis. The paper is in progress.",
+      "Diabetes classification research built for the Washington State Science and Engineering Fair (WSSEF): a machine learning pipeline that classifies diabetes from health data.",
+      "The work covers data cleaning, modeling, evaluation and error analysis. A paper on it is in progress.",
     ],
     highlights: [
-      "Full pipeline from raw data to evaluation",
-      "Compared against clinical baselines",
-      "Paper in progress for MLHC 2026",
+      "Built for WSSEF",
+      "End-to-end machine learning classification pipeline",
+      "Paper in progress",
     ],
     tags: ["Python", "Machine learning", "Health", "Research paper"],
     links: [],
