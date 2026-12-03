@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projectsIn, type Project } from "@/data/work";
 import { EASE, LAYOUTS, Pattern, layoutAt, tileStyle, useWidth } from "@/components/project-art";
 import { useOpenProject } from "@/components/page-transition";
+import { Intro, type IntroTarget } from "@/components/intro";
 
 const SHUFFLE_MS = 2200;
 /**
@@ -30,8 +31,14 @@ const STARTUPS = projectsIn("startups");
  * couple of seconds, always staying rounded. Hovering freezes the mosaic,
  * spotlights the oval under the cursor and tints the page with its color;
  * clicking grows that oval until it fills the screen and opens the project.
- * No text.
+ * No text. On the first visit of a session the opening animation (intro.tsx)
+ * divides one cell into these seven and hands over to them.
  */
+
+/** the color a tile mostly reads as, per pattern kind (see Pattern) */
+const DOMINANT = [0, 1, 3, 3, 0, 1, 2];
+
+type Mode = "pending" | "intro" | "done";
 export function Landing() {
   const startups = STARTUPS;
   const reduced = useReducedMotion();
@@ -50,16 +57,60 @@ export function Landing() {
   const [layout, setLayout] = useState(FIRST_LAYOUT);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
-  // wait for the preloader the first time, not on return visits
-  const [delay] = useState(() =>
-    typeof document !== "undefined" && document.documentElement.dataset.seen ? 0.1 : 1.9,
-  );
-  // the entrance delay only applies to the first appearance, not to shuffles
+  // "pending" until mounted; then either play the intro (first visit this
+  // session) or show the mosaic straight away
+  const [mode, setMode] = useState<Mode>("pending");
+  const [targets, setTargets] = useState<IntroTarget[]>([]);
   const [entered, setEntered] = useState(false);
+
   useEffect(() => {
-    const id = setTimeout(() => setEntered(true), (delay + 1.4) * 1000);
+    const root = document.documentElement;
+    const skip = !!root.dataset.seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const el = ref.current;
+    if (skip || !el) {
+      root.dataset.seen = "1";
+      setMode("done");
+      return;
+    }
+    window.scrollTo(0, 0);
+    root.style.overflow = "hidden";
+    const r = el.getBoundingClientRect();
+    const up = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+    setTargets(
+      layoutAt(FIRST_LAYOUT).map((t, i) => {
+        const box = up
+          ? { x: (t.y / 10) * r.width, y: (t.x / 16) * r.height, w: (t.h / 10) * r.width, h: (t.w / 16) * r.height }
+          : { x: (t.x / 16) * r.width, y: (t.y / 10) * r.height, w: (t.w / 16) * r.width, h: (t.h / 10) * r.height };
+        const palette = (STARTUPS[i] ?? STARTUPS[(FIRST_LAYOUT + 2) % STARTUPS.length]).palette.tiles;
+        return {
+          cx: r.left + box.x + box.w / 2,
+          cy: r.top + box.y + box.h / 2,
+          w: box.w,
+          h: box.h,
+          color: palette[STARTUPS[i] ? DOMINANT[i] : 1],
+        };
+      }),
+    );
+    setMode("intro");
+    return () => {
+      root.style.overflow = "";
+    };
+    // measured once, on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function finishIntro() {
+    document.documentElement.dataset.seen = "1";
+    document.documentElement.style.overflow = "";
+    setMode("done");
+  }
+
+  // shuffling starts a beat after the mosaic has settled
+  useEffect(() => {
+    if (mode !== "done") return;
+    const id = setTimeout(() => setEntered(true), 1400);
     return () => clearTimeout(id);
-  }, [delay]);
+  }, [mode]);
 
   useEffect(() => {
     if (paused || reduced || !entered) return;
@@ -120,13 +171,14 @@ export function Landing() {
             initial: { ...oval(tileStyle(tile, unit, upright)), opacity: 0, scale: 0.4 },
             animate: {
               ...oval(tileStyle(tile, unit, upright)),
-              opacity: dim ? 0.28 : 1,
-              scale: hovered === i ? 1.03 : 1,
+              // hidden (but already full size) while the intro cells stand in
+              opacity: mode !== "done" ? 0 : dim ? 0.28 : 1,
+              scale: mode === "pending" ? 0.4 : hovered === i ? 1.03 : 1,
               filter: dim ? "saturate(0.2)" : "saturate(1)",
             },
             transition: {
               default: { duration: 0.9, ease: EASE, delay: i * 0.05 },
-              opacity: { duration: 0.35 },
+              opacity: { duration: 0.45 },
               filter: { duration: 0.35 },
               scale: { type: "spring" as const, stiffness: 260, damping: 22 },
             },
@@ -163,7 +215,7 @@ export function Landing() {
               {...common}
               transition={{
                 ...common.transition,
-                default: { ...common.transition.default, delay: entered ? i * 0.05 : delay + i * 0.07 },
+                default: { ...common.transition.default, delay: entered ? i * 0.05 : 0.1 + i * 0.07 },
               }}
             >
               {p.images?.[0] ? (
@@ -210,8 +262,31 @@ export function Landing() {
         className="absolute bottom-5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-fg"
         initial={{ opacity: 0 }}
         animate={reduced ? { opacity: 0.5 } : { opacity: [0, 0.7, 0], y: [-6, 10, 18] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: delay + 0.8 }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
       />
+
+      {/* opening animation: an opaque curtain (rendered on the server too, and
+          hidden by CSS on repeat visits) with the dividing cells above it */}
+      <AnimatePresence>
+        {mode !== "done" && (
+          <motion.div
+            key="curtain"
+            aria-hidden="true"
+            className="intro-curtain fixed inset-0 z-[90] bg-page"
+            initial={false}
+            animate={mode === "intro" ? { opacity: [1, 1, 0] } : { opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.3 } }}
+            transition={{ duration: 2.6, times: [0, 0.62, 1], ease: "easeInOut" }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {mode === "intro" && targets.length > 0 && (
+          <motion.div key="cells" exit={{ opacity: 0, transition: { duration: 0.45 } }}>
+            <Intro targets={targets} onDone={finishIntro} />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
