@@ -5,6 +5,13 @@ export const alt = `${siteConfig.name} | ${siteConfig.titleRoles}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const CELLS = [
+  { c: "#ff5b2e", x: 760, y: 120, r: 150 },
+  { c: "#3d7bff", x: 1010, y: 90, r: 95 },
+  { c: "#ffc22c", x: 960, y: 330, r: 120 },
+  { c: "#8b5cf6", x: 740, y: 400, r: 80 },
+];
+
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -13,56 +20,40 @@ export default function OpengraphImage() {
           height: "100%",
           width: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background:
-            "linear-gradient(135deg, #7dd3fc 0%, #ffffff 45%, #38bdf8 100%)",
-          padding: "72px",
-          fontFamily: "sans-serif",
+          position: "relative",
+          background: "#f3f0e8",
+          padding: "64px",
+          fontFamily: "serif",
+          color: "#141311",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            color: "#0369a1",
-            fontSize: 24,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-          }}
-        >
-          <span>{siteConfig.name}</span>
-          <span>{siteConfig.url.replace("https://", "")}</span>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        {CELLS.map((cell) => (
           <div
+            key={cell.c}
             style={{
-              display: "flex",
-              color: "#0b1524",
-              fontSize: 80,
-              fontWeight: 700,
-              letterSpacing: -3,
-              lineHeight: 1.05,
+              position: "absolute",
+              left: cell.x - cell.r,
+              top: cell.y - cell.r + 60,
+              width: cell.r * 2,
+              height: cell.r * 2,
+              borderRadius: "50%",
+              background: cell.c,
             }}
-          >
-            {siteConfig.name}
+          />
+        ))}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%" }}>
+          <div style={{ display: "flex", fontFamily: "monospace", fontSize: 20, letterSpacing: 4, opacity: 0.6 }}>
+            SPECIMEN NO. 001 / {siteConfig.url.replace("https://", "").toUpperCase()}
           </div>
-          <div
-            style={{
-              display: "flex",
-              color: "#0369a1",
-              fontSize: 34,
-              fontWeight: 600,
-              marginTop: 18,
-            }}
-          >
-            {siteConfig.titleRoles}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", fontSize: 130, lineHeight: 0.9, letterSpacing: -4 }}>Viraat</div>
+            <div style={{ display: "flex", fontSize: 130, lineHeight: 0.9, letterSpacing: -4, fontStyle: "italic" }}>
+              Nellutla
+            </div>
+            <div style={{ display: "flex", marginTop: 28, fontSize: 30, fontFamily: "sans-serif", opacity: 0.7 }}>
+              Startups, research, websites and games.
+            </div>
           </div>
-        </div>
-
-        <div style={{ display: "flex", color: "#334155", fontSize: 24, maxWidth: 900 }}>
-          {siteConfig.metaDescription}
         </div>
       </div>
     ),
