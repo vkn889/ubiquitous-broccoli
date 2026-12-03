@@ -8,8 +8,8 @@ import { siteConfig } from "@/data/site-config";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
-  { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
+  { label: "Work", href: "/#work" },
   { label: "Contact", href: "/#contact" },
 ];
 

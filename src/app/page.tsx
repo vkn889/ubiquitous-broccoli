@@ -4,7 +4,6 @@ import { ProjectIndex } from "@/components/project-index";
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
-import { Preloader } from "@/components/preloader";
 import { JsonLd } from "@/components/json-ld";
 import { graph, profilePageSchema } from "@/lib/structured-data";
 
@@ -16,11 +15,10 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={graph(profilePageSchema())} />
-      <Preloader />
       <main>
         <Landing />
-        <ProjectIndex />
         <About />
+        <ProjectIndex />
         <Contact />
       </main>
       <Footer />
