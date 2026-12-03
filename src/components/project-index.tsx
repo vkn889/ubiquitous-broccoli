@@ -130,7 +130,6 @@ function Row({
     >
       <Link
         href={`/projects/${p.slug}`}
-        data-cursor="View"
         onPointerEnter={onEnter}
         onPointerLeave={onLeave}
         onFocus={onEnter}

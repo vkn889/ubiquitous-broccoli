@@ -164,7 +164,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
         <Link
           href={`/projects/${next.slug}`}
-          data-cursor="Next"
           className="group mt-28 mb-10 grid items-center gap-8 border-t border-line pt-10 md:grid-cols-[1fr_320px]"
         >
           <div>
