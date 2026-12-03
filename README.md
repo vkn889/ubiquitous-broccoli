@@ -1,62 +1,62 @@
-# Viraat Nellutla — Portfolio
+# Viraat Nellutla, Portfolio
 
-Dark "editorial terminal" personal portfolio. Single-page scroll home with numbered
-`Archive_00X` sections, a typing-effect terminal hero, an auto-scrolling tech marquee,
-and scroll-reveal animations, plus `/about` and `/projects` routes.
+Personal portfolio at [viraatnellutla.me](https://viraatnellutla.me).
 
-Built per the companion **PRD** and **SRD**.
+The look mixes two ideas: big serif type over a quiet, tiny-sans interface, and
+shape-shifting tile mosaics that give every project its own colored stage. The
+twist is that everything behaves like cells: one cell divides into four on load,
+the hero's category "cells" merge with your cursor through a goo filter, and
+every mosaic is labelled like a lab specimen.
 
-## Stack
+## What's on the page
 
-- **Next.js 16** (App Router, static export — every route prerenders)
-- **TypeScript**
-- **Tailwind CSS v4** (design tokens in `src/app/globals.css`)
-- **Framer Motion** — scroll reveals (marquee + caret are CSS-only)
-- **lucide-react** — icons
-- **@vercel/analytics**
-- Fonts self-hosted via `next/font`: Space Grotesk (display) + JetBrains Mono
+| Section | Component | Notes |
+|---|---|---|
+| Preloader | `components/preloader.tsx` | CSS-only cell division, plays once per session |
+| Hero | `components/hero.tsx` | Word-by-word title, gooey metaball cells that follow the cursor |
+| The Main Event | `components/main-event.tsx` | Pinned scroll stage; layout, color and title morph per startup |
+| The Index | `components/project-index.tsx` | Research, web and games list with a floating preview that tilts with speed |
+| About | `components/about.tsx` | Statement that lights up as you scroll, experience list |
+| Contact | `components/contact.tsx` | Links, copy-email toast, expandable conversation starters |
+| Footer | `components/footer.tsx` | Name marquee driven by scroll velocity |
+| Case pages | `app/projects/[slug]/page.tsx` | One static page per project |
+
+Site-wide: custom cursor (`cursor.tsx`), blend-mode nav with a hidden note on
+the name (`site-nav.tsx`), and a theme toggle that reveals the new theme in a
+circle from where you clicked (`theme-toggle.tsx`). All motion respects
+`prefers-reduced-motion`.
+
+## Editing content
+
+| File | Controls |
+|---|---|
+| `src/data/work.ts` | Every project: category, status, copy, tags, links, mosaic palette and glyph |
+| `src/data/site-config.ts` | Name, SEO, social links |
+| `src/data/education.ts` | Bio paragraphs and education |
+| `src/data/experience.ts` | Work history |
+
+### Adding screenshots
+
+Drop images into `public/projects/<slug>/` and list them on the project:
+
+```ts
+images: ["/projects/handjam/1.png", "/projects/handjam/2.png"],
+```
+
+The first two replace photo tiles in that project's mosaic, and all of them
+show in the case page's Screens gallery.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
+npm run dev
+npm run build
 npm run lint
 ```
 
-## Editing content (no layout code required)
+## Stack
 
-All content lives in typed files under `src/data/`:
-
-| File | Controls |
-|---|---|
-| `site-config.ts` | Name, initials, role, positioning line, availability chip, hero terminal text, meta tags, social/contact links |
-| `education.ts` | Bio paragraphs + education entries (About) |
-| `experience.ts` | Work history (Archive_004) |
-| `skills.ts` | Grouped skills with auto counts (Archive_003) |
-| `tech-stack.ts` | Hero marquee items |
-| `projects.ts` | All projects; `featured: true` also shows on the home page (Archive_005) |
-| `awards.ts` | Awards & Recognition (Archive_006); `AWARDS_VISIBLE_COUNT` sets the "Show all" threshold |
-| `involvement.ts` | Involvement blocks (Archive_007) |
-
-> **Before publishing:** the content in `src/data/` is a best-effort draft assembled
-> from the PRD. Confirm every claim — titles, dates, metrics, handles, and URLs —
-> and set `siteConfig.url` to the real domain (also used by the sitemap, robots,
-> canonical tags, and OG image).
-
-## Deploy
-
-Push to GitHub and import into Vercel. `main` → production, PRs → preview deploys.
-No environment variables are required for v1.
-
-## Decisions taken on the PRD's open questions
-
-These were chosen to unblock the build and are easy to revise in `src/data/`:
-
-1. **Hero identity:** "Hello, I am VKN." · role chip "Builder / AI & Health-Tech"
-2. **Featured projects:** F\*\*\* Cancer Foundation, Salus, MLHC 2026 Paper, Primer — with a full `/projects` archive
-3. **Certifications:** replaced with **Awards & Recognition**
-4. **Core Services:** dropped, replaced with an **Involvement** section (FBLA/DECA/TSA/Science Olympiad/Mu Alpha Theta)
-5. **Availability:** "Open to Internships"
-6. **Contact links:** GitHub, LinkedIn, email (`vkn889@gmail.com`)
+Next.js 16 (App Router, fully static), TypeScript, Tailwind CSS v4, Framer Motion,
+next-themes, Vercel Analytics. Fonts: Instrument Serif, Inter and Geist Mono via
+`next/font`.
