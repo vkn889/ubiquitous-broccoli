@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 /*
-  Viraat Portfolio v3, "specimen" design system.
+  Viraat Portfolio v3.
 
-  Two references, one twist:
-  - big serif display type and quiet, tiny sans UI (editorial, minimal)
-  - shape-shifting tile mosaics per project, each on its own color stage
-  - the twist: everything behaves like cells. Shapes divide, merge (gooey
-    metaballs) and get labelled like lab specimens ("fig. 03", "No. 01").
+  - the landing page is a shape-shifting tile mosaic, one tile per startup
+  - chunky display type (Bricolage Grotesque) over a quiet, tiny sans UI
+  - the twist: everything behaves like living cells. One divides into four
+    on load, and soft color cells drift and change shape behind the page.
 
   Light + dark are driven by `.dark` on <html> (next-themes).
 */
@@ -30,9 +29,6 @@
   --c-web: #ffc22c;
   --c-games: #8b5cf6;
 
-  /* intro timing: hero waits for the preloader unless it already played */
-  --intro: 2.15s;
-
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
@@ -46,10 +42,6 @@
   --line: rgba(243, 240, 232, 0.1);
   --line-strong: rgba(243, 240, 232, 0.2);
   --grid: rgba(243, 240, 232, 0.035);
-}
-
-html[data-seen] {
-  --intro: 0.1s;
 }
 
 @theme inline {
@@ -66,7 +58,7 @@ html[data-seen] {
   --color-games: var(--c-games);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --container-content: 1240px;
@@ -83,6 +75,7 @@ html.dark {
 
 body {
   background: var(--page);
+  overflow-x: clip;
   color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -99,6 +92,68 @@ body {
 ::selection {
   background: var(--c-startups);
   color: #fff;
+}
+
+/* ------------------------------------------------------------ display type */
+
+/* Bricolage Grotesque: chunky, a little quirky. Headlines get heavy weight,
+   tight tracking and the large optical size. */
+@layer base {
+  .font-display {
+    font-weight: 700;
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.045em;
+  }
+}
+
+/* ------------------------------------------------------------ living backdrop */
+
+.bg-cells {
+  position: absolute;
+  inset: -10%;
+  translate: calc(var(--mx, 0) * -40px) calc(var(--my, 0) * -40px);
+  transition: translate 1.2s var(--ease-out);
+}
+
+.bg-cell {
+  position: absolute;
+  width: 44vmax;
+  height: 44vmax;
+  filter: blur(64px);
+  opacity: 0.34;
+  will-change: transform, border-radius;
+}
+.dark .bg-cell {
+  opacity: 0.2;
+}
+.bg-cell--a { background: var(--c-startups); left: -6%; top: -8%; animation: cell-a 26s ease-in-out infinite alternate, cell-shape 14s ease-in-out infinite; }
+.bg-cell--b { background: var(--c-research); right: -10%; top: 4%; width: 38vmax; height: 38vmax; animation: cell-b 31s ease-in-out infinite alternate, cell-shape 17s ease-in-out infinite reverse; }
+.bg-cell--c { background: var(--c-web); left: 22%; bottom: -14%; width: 40vmax; height: 40vmax; animation: cell-c 23s ease-in-out infinite alternate, cell-shape 12s ease-in-out infinite; }
+.bg-cell--d { background: var(--c-games); right: 6%; bottom: -6%; width: 30vmax; height: 30vmax; animation: cell-d 28s ease-in-out infinite alternate, cell-shape 19s ease-in-out infinite reverse; }
+
+@keyframes cell-a { to { transform: translate(18vw, 22vh) scale(1.15) rotate(40deg); } }
+@keyframes cell-b { to { transform: translate(-24vw, 30vh) scale(0.85) rotate(-30deg); } }
+@keyframes cell-c { to { transform: translate(20vw, -34vh) scale(1.2) rotate(25deg); } }
+@keyframes cell-d { to { transform: translate(-30vw, -20vh) scale(1.1) rotate(-45deg); } }
+@keyframes cell-shape {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 45% 55% 59%; }
+  33% { border-radius: 63% 37% 41% 59% / 57% 38% 62% 43%; }
+  66% { border-radius: 38% 62% 52% 48% / 36% 61% 39% 64%; }
+}
+
+/* hovered project's color washes over the page */
+.bg-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--tint-l, transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease, background-color 0.6s ease;
+}
+.dark .bg-tint {
+  background: var(--tint-d, transparent);
+}
+html[data-tinted] .bg-tint {
+  opacity: 0.88;
 }
 
 /* ------------------------------------------------------------ backdrop grid */
@@ -121,43 +176,6 @@ body {
 .dark .grain {
   mix-blend-mode: screen;
   opacity: 0.035;
-}
-
-/* ------------------------------------------------------------ intro (CSS only so it runs before hydration) */
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.6em) rotate(2deg);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.intro-word {
-  display: inline-block;
-  opacity: 0;
-  animation: rise-in 1s var(--ease-out) forwards;
-  animation-delay: calc(var(--intro) + var(--i, 0) * 70ms);
-}
-
-.intro-fade {
-  opacity: 0;
-  animation: fade-in 1s ease forwards;
-  animation-delay: calc(var(--intro) + var(--d, 0ms));
 }
 
 /* ------------------------------------------------------------ preloader: one cell divides into four */
@@ -201,10 +219,6 @@ html[data-seen] .preloader {
 }
 @keyframes cell-tint {
   to { background: var(--tint); }
-}
-
-.preloader-count {
-  animation: fade-in 0.4s ease forwards;
 }
 
 /* ------------------------------------------------------------ colored stages */
@@ -297,14 +311,10 @@ html[data-seen] .preloader {
   .preloader {
     display: none;
   }
-  .intro-word,
-  .intro-fade {
-    animation: none;
-    opacity: 1;
-  }
   .pattern-stripes,
   .spin-slow,
-  .bob {
+  .bob,
+  .bg-cell {
     animation: none;
   }
   ::view-transition-new(root) {
