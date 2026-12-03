@@ -8,18 +8,18 @@ karinasirqueira.com). Hover to freeze it, spotlight a project and tint the page
 with its color; click and that shape grows to fill the screen and opens the
 project. Scroll down for everything else.
 
-The twist is that everything behaves like living cells: one divides into four
-while the page loads, and soft color cells drift, breathe and change shape behind
+The twist is that everything behaves like living cells: when the site opens, one
+cell beats like a heart, divides into seven and grows into the landing shapes, and soft color cells drift, breathe and change shape behind
 the whole site, leaning toward your cursor.
 
 ## What's on the page
 
 | Section | Component | Notes |
 |---|---|---|
-| Preloader | `components/preloader.tsx` | CSS-only cell division, plays once per session |
+| Opening animation | `components/intro.tsx` | One cell beats, divides into seven and becomes the landing pills; once per session |
 | Landing | `components/landing.tsx` | Shuffling startup mosaic; hover spotlight, click to open; stands upright on phones |
-| Work | `components/project-index.tsx` | Every project by category, with a floating preview that tilts with speed |
 | About | `components/about.tsx` | Statement that lights up as you scroll, experience list |
+| Work | `components/project-index.tsx` | Every project by category, with a floating preview that tilts with speed |
 | Contact | `components/contact.tsx` | Links, copy-email toast, expandable conversation starters |
 | Footer | `components/footer.tsx` | Name marquee driven by scroll velocity |
 | Case pages | `app/projects/[slug]/page.tsx` | One static page per project |
