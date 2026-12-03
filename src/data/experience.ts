@@ -14,6 +14,15 @@ export type ExperienceEntry = {
 
 export const experience: ExperienceEntry[] = [
   {
+    title: "Fundraising Coordinator & Social Media Lead",
+    org: "Mega Medical Camp, Hyderabad (BJYM & Medcity Hospital)",
+    location: "Remote",
+    dateRange: "August 2026 to Present",
+    description:
+      "Manage and track all United States and Washington State funds raised for a free medical camp serving rural villages in Jangaon, India, and run the social media promotion for its United States outreach. The camp, organized by Bharatiya Janata Yuva Morcha (BJYM), Jangaon District, with the support of Medcity Hospital, Hyderabad, brings free checkups (blood sugar, blood pressure, eye screenings and more), free medicines, and help getting free surgery to the villages of Erragollapahad and Chowdaram, with over 300 patients taking part.",
+    tags: ["Fundraising", "Social Media", "Rural Healthcare", "Outreach"],
+  },
+  {
     title: "Research Intern",
     org: "Center for Cryo-Biomedical Engineering & Artificial Organs, University of Washington",
     location: "Seattle, WA",
