@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 
 /**
@@ -20,6 +21,13 @@ export function Cursor() {
   const y = useMotionValue(-100);
   const rx = useSpring(x, { stiffness: 320, damping: 30, mass: 0.6 });
   const ry = useSpring(y, { stiffness: 320, damping: 30, mass: 0.6 });
+  const pathname = usePathname();
+
+  // the hovered element is gone after a navigation
+  useEffect(() => {
+    setLabel(null);
+    setHovering(false);
+  }, [pathname]);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
