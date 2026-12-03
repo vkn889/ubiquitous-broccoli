@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { siteConfig } from "@/data/site-config";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
   { label: "Work", href: "/#work" },
-  { label: "Index", href: "/#index" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -25,25 +24,12 @@ export function SiteNav() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [egg, setEgg] = useState(false);
-  const [time, setTime] = useState<string | null>(null);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setHidden(y > 160 && y > prev);
     if (y > 160 && y > prev) setEgg(false);
   });
-
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      timeZone: "America/Los_Angeles",
-    });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 15_000);
-    return () => clearInterval(id);
-  }, []);
 
   return (
     <>
@@ -68,15 +54,12 @@ export function SiteNav() {
             >
               {siteConfig.name}
             </Link>
-            <span className="hidden font-mono text-[11px] opacity-50 md:inline" suppressHydrationWarning>
-              {time ? `Seattle ${time}` : " "}
-            </span>
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2">
             <ul className="flex items-center">
-              {links.map((l, i) => (
-                <li key={l.href} className={i === 1 ? "hidden sm:block" : undefined}>
+              {links.map((l) => (
+                <li key={l.href}>
                   <Link href={l.href} className="group block px-2 py-1">
                     <span className="relative block overflow-hidden leading-[1.3]">
                       <span className="block transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:-translate-y-full">
@@ -84,7 +67,7 @@ export function SiteNav() {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 block translate-y-full font-display text-[15px] italic leading-[1.15] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-y-0"
+                        className="absolute inset-0 block translate-y-full font-display text-[14px] font-extrabold leading-[1.3] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-y-0"
                       >
                         {l.label}
                       </span>
