@@ -375,7 +375,7 @@ export const projects: Project[] = [
     slug: "game-party-extravaganza",
     title: "Game Party Extravaganza",
     category: "web",
-    status: "building",
+    status: "shipped",
     brief: "A Jackbox-style party game site built in Next.js.",
     description: [
       "A party game site in the spirit of Jackbox: quick games that a whole room plays together.",
@@ -395,7 +395,7 @@ export const projects: Project[] = [
     slug: "primer",
     title: "Primer",
     category: "web",
-    status: "building",
+    status: "shipped",
     brief: "An AI-assisted crypto app for learning, with paper trades only.",
     description: [
       "Primer is a learning tool first and a trading simulator second. A transparent, rules-based trend strategy trades a simulated account against real market prices, and an AI tutor explains every move in plain language.",
