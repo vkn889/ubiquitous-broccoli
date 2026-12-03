@@ -7,14 +7,30 @@ import { EASE, LAYOUTS, Pattern, layoutAt, tileStyle, useWidth } from "@/compone
 import { useOpenProject } from "@/components/page-transition";
 
 const SHUFFLE_MS = 2200;
+/**
+ * Every corner fully rounded, so tiles are always pills or circles. A huge px
+ * radius gets clamped by the browser to half the shorter side, which keeps the
+ * shapes round from the very first frame, before anything is measured.
+ */
+const ROUND = "9999px";
+const oval = (box: ReturnType<typeof tileStyle>) => ({
+  ...box,
+  borderTopLeftRadius: ROUND,
+  borderTopRightRadius: ROUND,
+  borderBottomRightRadius: ROUND,
+  borderBottomLeftRadius: ROUND,
+});
+/** the all-pills composition, shown first */
+const FIRST_LAYOUT = 1;
 const STARTUPS = projectsIn("startups");
 
 /**
- * The landing page is the work. Seven tiles, one per startup (plus one extra
- * shape), reshuffle into a new composition every couple of seconds. Hovering
- * freezes the mosaic, spotlights the tile under the cursor and tints the page
- * with its color; clicking grows that tile until it fills the screen and
- * opens the project. No text: the cursor says the name.
+ * The landing page is the work. Seven ovals, one per startup (plus one extra
+ * shape), start as a row of pills and reshuffle into a new composition every
+ * couple of seconds, always staying rounded. Hovering freezes the mosaic,
+ * spotlights the oval under the cursor and tints the page with its color;
+ * clicking grows that oval until it fills the screen and opens the project.
+ * No text.
  */
 export function Landing() {
   const startups = STARTUPS;
@@ -31,7 +47,7 @@ export function Landing() {
     return () => mq.removeEventListener("change", sync);
   }, []);
   const unit = width / (upright ? 10 : 16);
-  const [layout, setLayout] = useState(0);
+  const [layout, setLayout] = useState(FIRST_LAYOUT);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   // wait for the preloader the first time, not on return visits
@@ -100,9 +116,10 @@ export function Landing() {
           const common = {
             className: "absolute overflow-hidden",
             style: { zIndex: hovered === i ? 5 : i >= 5 ? 3 : i === 1 ? 1 : 2 },
-            initial: { opacity: 0, scale: 0.4 },
+            // grow in place, from the first (pills) composition
+            initial: { ...oval(tileStyle(tile, unit, upright)), opacity: 0, scale: 0.4 },
             animate: {
-              ...tileStyle(tile, unit, upright),
+              ...oval(tileStyle(tile, unit, upright)),
               opacity: dim ? 0.28 : 1,
               scale: hovered === i ? 1.03 : 1,
               filter: dim ? "saturate(0.2)" : "saturate(1)",
@@ -129,7 +146,6 @@ export function Landing() {
               key={p.slug}
               href={`/projects/${p.slug}`}
               aria-label={`${p.title}: ${p.brief}`}
-              data-cursor={p.title}
               onPointerEnter={() => setHovered(i)}
               onFocus={() => {
                 setPaused(true);
@@ -145,7 +161,6 @@ export function Landing() {
                 open(`/projects/${p.slug}`, e.currentTarget, colors[0]);
               }}
               {...common}
-              initial={{ opacity: 0, scale: 0.4 }}
               transition={{
                 ...common.transition,
                 default: { ...common.transition.default, delay: entered ? i * 0.05 : delay + i * 0.07 },
