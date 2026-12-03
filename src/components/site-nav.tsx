@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { siteConfig } from "@/data/site-config";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -19,16 +20,26 @@ const EGG =
  * Tiny top bar. Text sits in a mix-blend-difference layer so it stays legible
  * over every colored stage. Hides on scroll down, returns on scroll up.
  * Hovering the name opens a little note whose words blur in one by one.
+ * On the home page the name stays hidden over the landing mosaic and fades in
+ * once you scroll past it.
  */
 export function SiteNav() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [egg, setEgg] = useState(false);
+  const onHome = usePathname() === "/";
+  const [pastLanding, setPastLanding] = useState(false);
+  const showName = !onHome || pastLanding;
+
+  useEffect(() => {
+    setPastLanding(window.scrollY > window.innerHeight * 0.8);
+  }, [onHome]);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setHidden(y > 160 && y > prev);
     if (y > 160 && y > prev) setEgg(false);
+    setPastLanding(y > window.innerHeight * 0.8);
   });
 
   return (
@@ -46,7 +57,11 @@ export function SiteNav() {
           <div className="flex items-center gap-5">
             <Link
               href="/"
-              className="font-medium tracking-tight"
+              aria-hidden={!showName}
+              tabIndex={showName ? undefined : -1}
+              className={`font-medium tracking-tight transition-opacity duration-500 ${
+                showName ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
               onMouseEnter={() => setEgg(true)}
               onMouseLeave={() => setEgg(false)}
               onFocus={() => setEgg(true)}
