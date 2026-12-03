@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/hero";
-import { MainEvent } from "@/components/main-event";
+import { Landing } from "@/components/landing";
 import { ProjectIndex } from "@/components/project-index";
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
@@ -19,8 +18,7 @@ export default function HomePage() {
       <JsonLd data={graph(profilePageSchema())} />
       <Preloader />
       <main>
-        <Hero />
-        <MainEvent />
+        <Landing />
         <ProjectIndex />
         <About />
         <Contact />
