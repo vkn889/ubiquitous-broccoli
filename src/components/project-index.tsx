@@ -17,16 +17,14 @@ import { RevealWords } from "@/components/reveal-words";
 /**
  * Every project as an editorial list, grouped by category. Hovering a row
  * floods it with the category color from the left, nudges the title, and a
- * floating specimen card follows the cursor, tilting with your speed.
+ * floating preview card follows the cursor, tilting with your speed.
  */
 export function ProjectIndex({
-  groups = ["research", "web", "games"],
-  heading = "The Index",
-  sub = "Everything else on the bench: research, websites and games, shipped and still growing.",
+  groups = ["startups", "research", "web", "games"],
+  heading = "Work",
 }: {
   groups?: Category[];
   heading?: string;
-  sub?: string;
 }) {
   const [hovered, setHovered] = useState<Project | null>(null);
   const x = useMotionValue(0);
@@ -41,17 +39,11 @@ export function ProjectIndex({
     y.set(e.clientY);
   };
 
-  const numbered = groups.flatMap((g) => projectsIn(g));
-  const numberOf = (p: Project) => numbered.indexOf(p) + 1;
-
   return (
-    <section id="index" className="relative mx-auto w-full max-w-[1440px] px-5 py-28 sm:px-8 lg:px-12" onPointerMove={onMove}>
-      <header className="mb-16 grid gap-6 md:grid-cols-[1fr_1fr] md:items-end">
-        <h2 className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.9] tracking-[-0.02em]">
-          <RevealWords text={heading} />
-        </h2>
-        <p className="max-w-sm text-[15px] leading-relaxed text-muted md:justify-self-end">{sub}</p>
-      </header>
+    <section id="work" className="relative mx-auto w-full max-w-[1440px] px-5 py-28 sm:px-8 lg:px-12" onPointerMove={onMove}>
+      <h2 className="mb-16 font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.85]">
+        <RevealWords text={heading} />
+      </h2>
 
       <div className="space-y-20">
         {groups.map((g) => {
@@ -60,11 +52,10 @@ export function ProjectIndex({
           return (
             <div key={g} id={`cat-${g}`} className="scroll-mt-24">
               <div className="mb-3 flex items-baseline justify-between border-b border-line-strong pb-3">
-                <h3 className="flex items-baseline gap-3 font-display text-3xl italic">
+                <h3 className="flex items-baseline gap-3 font-display text-3xl">
                   <span className="h-3 w-3 translate-y-[-2px] rounded-full" style={{ background: cat.color }} />
                   {cat.title}
                 </h3>
-                <span className="font-mono text-[11px] text-muted">{String(items.length).padStart(2, "0")}</span>
               </div>
               <ul>
                 {items.map((p) => {
@@ -72,7 +63,6 @@ export function ProjectIndex({
                     <Row
                       key={p.slug}
                       project={p}
-                      number={numberOf(p)}
                       color={cat.color}
                       onEnter={() => setHovered(p)}
                       onLeave={() => setHovered((h) => (h?.slug === p.slug ? null : h))}
@@ -105,8 +95,6 @@ export function ProjectIndex({
               <ProjectArt
                 project={hovered}
                 layout={projects.indexOf(hovered)}
-                index={projects.indexOf(hovered)}
-                labels={false}
                 still
               />
               <div className="mt-2 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-wider text-[#141311]">
@@ -123,13 +111,11 @@ export function ProjectIndex({
 
 function Row({
   project: p,
-  number,
   color,
   onEnter,
   onLeave,
 }: {
   project: Project;
-  number: number;
   color: string;
   onEnter: () => void;
   onLeave: () => void;
@@ -149,19 +135,18 @@ function Row({
         onPointerLeave={onLeave}
         onFocus={onEnter}
         onBlur={onLeave}
-        className="group relative grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-1 overflow-hidden py-5 sm:grid-cols-[3rem_1.1fr_1.4fr_auto] sm:py-6"
+        className="group relative grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 overflow-hidden py-5 sm:grid-cols-[1.1fr_1.4fr_8.5rem] sm:py-6"
       >
         <span
           aria-hidden="true"
           className="absolute inset-0 origin-left scale-x-0 transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
           style={{ background: `color-mix(in srgb, ${color} 14%, transparent)` }}
         />
-        <span className="relative font-mono text-[11px] text-muted">{String(number).padStart(2, "0")}</span>
-        <span className="relative font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-none transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-x-3 group-hover:italic">
+        <span className="relative font-display text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold leading-none transition-[translate,font-weight] duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-x-3 group-hover:font-extrabold">
           {p.title}
         </span>
-        <span className="relative col-start-2 text-[14px] leading-snug text-muted sm:col-start-auto">{p.brief}</span>
-        <span className="relative col-start-3 row-start-1 flex items-center gap-3 justify-self-end sm:col-start-auto sm:row-start-auto">
+        <span className="relative col-start-1 text-[14px] leading-snug text-muted sm:col-start-auto">{p.brief}</span>
+        <span className="relative col-start-2 row-start-1 flex items-center gap-3 justify-self-end sm:col-start-auto sm:row-start-auto">
           <span className="hidden rounded-full border border-line-strong px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider md:inline-block">
             {statusLabel[p.status]}
           </span>

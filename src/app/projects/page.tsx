@@ -53,7 +53,6 @@ export default function ProjectsPage() {
         <ProjectIndex
           groups={["startups", "research", "web", "games"]}
           heading="All projects"
-          sub="Every specimen on the bench, from live products to ideas still on the whiteboard."
         />
       </main>
       <Footer />
