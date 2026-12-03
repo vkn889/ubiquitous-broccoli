@@ -51,7 +51,7 @@ export function Contact() {
     <section id="contact" className="relative mx-auto w-full max-w-[1440px] scroll-mt-10 px-5 py-28 sm:px-8 lg:px-12">
       <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
         <div>
-          <h2 className="font-display text-[clamp(4rem,12vw,10rem)] leading-[0.85] tracking-[-0.03em]">
+          <h2 className="font-display text-[clamp(4rem,12vw,10rem)] leading-[0.85]">
             <RevealWords text="Say hi." />
           </h2>
           <p className="mt-8 max-w-md text-[15px] leading-relaxed text-muted">
@@ -94,7 +94,7 @@ export function Contact() {
         </div>
 
         <div>
-          <p className="font-display text-3xl italic leading-tight sm:text-4xl">
+          <p className="font-display text-3xl leading-tight sm:text-4xl">
             Don&apos;t want to talk about resumes?
           </p>
           <p className="mt-2 text-[15px] text-muted">I would happily go on about:</p>

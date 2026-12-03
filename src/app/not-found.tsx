@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-[1440px] flex-col items-start justify-center px-5 sm:px-8 lg:px-12">
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Error 404 / specimen missing</p>
-      <h1 className="mt-4 font-display text-[clamp(4rem,14vw,12rem)] leading-[0.85] tracking-[-0.03em]">
-        Nothing <em>grew</em> here.
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">404</p>
+      <h1 className="mt-4 font-display text-[clamp(4rem,14vw,12rem)] leading-[0.85]">
+        Nothing grew here.
       </h1>
       <p className="mt-6 max-w-md text-[15px] text-muted">
         That page doesn&apos;t exist, or it hasn&apos;t been built yet.

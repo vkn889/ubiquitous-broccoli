@@ -47,7 +47,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line pt-16">
       <motion.div
-        className="flex whitespace-nowrap font-display text-[clamp(5rem,16vw,15rem)] leading-[0.95] tracking-[-0.03em]"
+        className="flex whitespace-nowrap font-display text-[clamp(5rem,16vw,15rem)] leading-[0.95]"
         style={{ x, skewX: skew }}
         aria-hidden="true"
       >
@@ -65,7 +65,6 @@ export function Footer() {
 
       <div className="mx-auto mt-10 flex w-full max-w-[1440px] flex-col gap-3 px-5 pb-8 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <span>© {new Date().getFullYear()} {siteConfig.name}</span>
-        <span>Set in Instrument Serif &amp; Inter</span>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}

@@ -16,7 +16,7 @@ export function About() {
     <section id="about" className="relative mx-auto w-full max-w-[1440px] scroll-mt-10 px-5 py-28 sm:px-8 lg:px-12">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] lg:gap-20">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <h2 className="font-display text-[clamp(3rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em]">
+          <h2 className="font-display text-[clamp(3rem,7vw,6rem)] leading-[0.9]">
             <RevealWords text="About" />
           </h2>
           <Orbit />
@@ -25,7 +25,7 @@ export function About() {
         <div>
           <ScrollLitText
             text={bio[3]}
-            className="font-display text-[clamp(1.9rem,3.6vw,3.3rem)] leading-[1.08] tracking-[-0.01em]"
+            className="font-display text-[clamp(1.9rem,3.6vw,3.3rem)] leading-[1.08]"
           />
 
           <div className="mt-14 grid gap-6 text-[15px] leading-relaxed text-muted md:grid-cols-2">
@@ -91,7 +91,6 @@ function Orbit() {
         })}
       </motion.div>
       <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg" />
-      <span className="absolute -bottom-6 left-0 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">fig. 02 &nbsp; orbit</span>
     </div>
   );
 }

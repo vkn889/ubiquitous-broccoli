@@ -35,9 +35,6 @@ export function Preloader() {
         <span className="preloader-cell" />
         <span className="preloader-cell" />
       </div>
-      <p className="preloader-count absolute bottom-8 left-1/2 -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-        Culturing specimens
-      </p>
     </div>
   );
 }
